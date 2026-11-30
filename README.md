@@ -1,70 +1,34 @@
-# Getting Started with Create React App
+# wave-function-collapse
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An interactive visualization of the [wave function collapse](https://github.com/mxgmn/WaveFunctionCollapse) algorithm, built with React and TypeScript.
 
-## Available Scripts
+The grid starts with every cell undecided. Clicking a cell collapses it to a random pipe tile that is consistent with its neighbors. As neighboring cells collapse, each remaining cell narrows its set of valid tiles (its *entropy*), and the cell shades darker as fewer options remain.
 
-In the project directory, you can run:
+## How it works
 
-### `npm start`
+- Each tile is defined by which of its four edges are connected: up, left, right, and down. The set includes stubs, corners, straights, T-junctions, a cross, and blanks.
+- For each uncollapsed cell, the valid options start as the full tile set. They are then intersected, side by side, with the tiles compatible with each collapsed neighbor: if a neighbor connects toward this cell, the cell must connect back, and if it doesn't, the cell must not.
+- Each uncollapsed cell shows its remaining option count. Its opacity scales with how constrained it is.
+- **Reset** generates a fresh grid.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 18
+- TypeScript
+- CSS Modules
+- Create React App
 
-### `npm test`
+## Running locally
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```sh
+npm install
+npm start
+```
 
-### `npm run build`
+Then open http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Roadmap
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Auto-complete: repeatedly collapse the lowest-entropy cell until the grid is filled (the button is stubbed but not implemented yet)
+- Propagate constraints beyond direct neighbors, and handle contradictions
+- Configurable grid size and tile sets
